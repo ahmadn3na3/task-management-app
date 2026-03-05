@@ -1,0 +1,25 @@
+/* Import Bootstrap */
+@import '~bootstrap/dist/css/bootstrap.min.css';
+
+/* Custom theme colors */
+:root {
+  --primary-blue: #0d6efd;
+  --primary-green: #198754;
+  --secondary-blue: #0b5ed7;
+  --secondary-green: #157347;
+  --light-theme-bg: #ffffff;
+  --light-theme-text: #212529;
+  --dark-theme-bg: #121212;
+  --dark-theme-text: #e6e6e6;
+}
+
+body {
+  background-color: var(--light-theme-bg);
+  color: var(--light-theme-text);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-theme {
+  background-color: var(--dark-theme-bg);
+  color: var(--dark-theme-text);
+}

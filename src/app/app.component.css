@@ -1,0 +1,29 @@
+/* Custom styles for task management app */
+.app-header {
+  background-color: var(--primary-blue);
+  color: white;
+  padding: 1rem;
+}
+
+.app-footer {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.task-card {
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,.075);
+}
+
+.task-card.critical {
+  border-left: 4px solid #dc3545;
+}
+
+.task-card.urgent {
+  border-left: 4px solid #ffc107;
+}
+
+.task-card.normal {
+  border-left: 4px solid #17a2b8;
+}

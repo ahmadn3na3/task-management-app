@@ -1,0 +1,46 @@
+<div class="row">
+  <div class="col-12">
+    <h2>Dashboard</h2>
+    
+    <div class="row mt-4">
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0">Recent Tasks</h5>
+          </div>
+          <div class="card-body">
+            <div *ngIf="tasks.length === 0" class="text-center text-muted">
+              No tasks available
+            </div>
+            <div *ngFor="let task of getPendingTasks() | slice:0:5" class="mb-2 p-2 border rounded">
+              <h6>{{ task.name }}</h6>
+              <p class="mb-1">{{ task.description }}</p>
+              <div class="d-flex justify-content-between">
+                <span><strong>Assignee:</strong> {{ task.assignee }}</span>
+                <span [class]="task.criticality === 'critical' ? 'badge bg-danger' : 'badge bg-secondary'">{{ task.criticality }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0">Running Workflows</h5>
+          </div>
+          <div class="card-body">
+            <div *ngIf="workflowInstances.length === 0" class="text-center text-muted">
+              No workflows running
+            </div>
+            <div *ngFor="let instance of getRunningWorkflows()" class="mb-2 p-2 border rounded">
+              <h6>{{ workflowService.getWorkflowById(instance.workflowDefinitionId)?.name }}</h6>
+              <p>Status: <span class="badge bg-primary">{{ instance.status }}</span></p>
+              <p>Started: {{ instance.startedAt | date:'short' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
